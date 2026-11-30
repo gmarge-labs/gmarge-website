@@ -1,0 +1,56 @@
+# Render Blueprint for the G-Marge website (www.gmarge.com). Free static site.
+# Every merge to main rebuilds it. The demo (demo.gmarge.com) lives in gmarge-labs/diagnostic-agent.
+services:
+  - type: web
+    name: gmarge-website
+    runtime: static
+    branch: main
+    buildCommand: npm ci && npm run build
+    staticPublishPath: ./build
+    autoDeployTrigger: commit
+    domains:
+      - www.gmarge.com      # Render adds the gmarge.com -> www redirect automatically
+    envVars:
+      - key: NODE_VERSION
+        value: "20"
+    # SPA routing: same list as public/_redirects and the PAGES list in src/components/Router.tsx
+    routes:
+      - type: rewrite
+        source: /services
+        destination: /index.html
+      - type: rewrite
+        source: /solutions
+        destination: /index.html
+      - type: rewrite
+        source: /about
+        destination: /index.html
+      - type: rewrite
+        source: /contact
+        destination: /index.html
+      - type: rewrite
+        source: /features
+        destination: /index.html
+      - type: rewrite
+        source: /pricing
+        destination: /index.html
+      - type: rewrite
+        source: /security
+        destination: /index.html
+      - type: rewrite
+        source: /documentation
+        destination: /index.html
+      - type: rewrite
+        source: /help-center
+        destination: /index.html
+      - type: rewrite
+        source: /api
+        destination: /index.html
+      - type: rewrite
+        source: /privacy
+        destination: /index.html
+      - type: rewrite
+        source: /licenses
+        destination: /index.html
+      - type: rewrite
+        source: /terms
+        destination: /index.html
