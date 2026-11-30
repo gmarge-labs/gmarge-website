@@ -6,13 +6,14 @@
  * button across the site opens it in a new tab instead.
  *
  * DEMO_URL: leave as '' to have "See a Demo" smooth-scroll to the live
- * dashboard preview on the homepage. Paste a Streamlit URL here to link out.
+ * dashboard preview on the homepage. Set it to link out to the hosted demo
+ * (demo.gmarge.com, served from gmarge-labs/diagnostic-agent on Render).
  */
 // Annotated as string rather than inferred as a literal, so that the
 // "is it configured?" checks below are real runtime checks rather than
 // comparisons TypeScript considers statically decided.
 export const BOOKING_URL: string = 'https://calendly.com/gmarge/30min';
-export const DEMO_URL: string = 'https://gmarge-demo.streamlit.app';
+export const DEMO_URL: string = 'https://demo.gmarge.com';
 
 /** True when booking CTAs point somewhere off-site. */
 export const BOOKING_IS_EXTERNAL = BOOKING_URL !== '';
